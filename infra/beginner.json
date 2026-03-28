@@ -1,0 +1,155 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "MonKey beginner: GuardDuty findings to SNS email; sandbox learning lab.",
+  "Parameters": {
+    "NotificationEmail": {
+      "Type": "String",
+      "Description": "Confirm the SNS subscription email after deployment.",
+      "AllowedPattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+"
+    },
+    "CreateDetector": {
+      "Type": "String",
+      "Default": "false",
+      "AllowedValues": [
+        "true",
+        "false"
+      ],
+      "Description": "true only if no regional detector exists; preserve this choice on updates."
+    },
+    "MinimumSeverity": {
+      "Type": "Number",
+      "Default": 4,
+      "AllowedValues": [
+        1,
+        4,
+        7,
+        9
+      ]
+    }
+  },
+  "Conditions": {
+    "OwnDetector": {
+      "Fn::Equals": [
+        {
+          "Ref": "CreateDetector"
+        },
+        "true"
+      ]
+    }
+  },
+  "Resources": {
+    "Detector": {
+      "Type": "AWS::GuardDuty::Detector",
+      "Properties": {
+        "Enable": true,
+        "FindingPublishingFrequency": "FIFTEEN_MINUTES"
+      },
+      "Condition": "OwnDetector"
+    },
+    "AlertTopic": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "DisplayName": "MonKey Security Alerts"
+      }
+    },
+    "EmailSubscription": {
+      "Type": "AWS::SNS::Subscription",
+      "Properties": {
+        "Protocol": "email",
+        "Endpoint": {
+          "Ref": "NotificationEmail"
+        },
+        "TopicArn": {
+          "Ref": "AlertTopic"
+        }
+      }
+    },
+    "FindingRule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Description": "Route GuardDuty findings at or above the selected severity.",
+        "State": "ENABLED",
+        "EventPattern": {
+          "source": [
+            "aws.guardduty"
+          ],
+          "detail-type": [
+            "GuardDuty Finding"
+          ],
+          "detail": {
+            "severity": [
+              {
+                "numeric": [
+                  ">=",
+                  {
+                    "Ref": "MinimumSeverity"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Targets": [
+          {
+            "Id": "EmailAlerts",
+            "Arn": {
+              "Ref": "AlertTopic"
+            }
+          }
+        ]
+      }
+    },
+    "AlertTopicPolicy": {
+      "Type": "AWS::SNS::TopicPolicy",
+      "Properties": {
+        "Topics": [
+          {
+            "Ref": "AlertTopic"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "events.amazonaws.com"
+              },
+              "Action": "sns:Publish",
+              "Resource": {
+                "Ref": "AlertTopic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "TopicArn": {
+      "Value": {
+        "Ref": "AlertTopic"
+      }
+    },
+    "RuleName": {
+      "Value": {
+        "Ref": "FindingRule"
+      }
+    },
+    "DetectorOwnership": {
+      "Value": {
+        "Fn::If": [
+          "OwnDetector",
+          "Owned by this stack",
+          "Existing detector; not managed by this stack"
+        ]
+      }
+    },
+    "CreatedDetectorId": {
+      "Condition": "OwnDetector",
+      "Value": {
+        "Ref": "Detector"
+      }
+    }
+  }
+}
