@@ -1,0 +1,35 @@
+{
+  "version": "0",
+  "id": "11111111-2222-4333-8444-555555555555",
+  "detail-type": "GuardDuty Finding",
+  "source": "aws.guardduty",
+  "account": "123456789012",
+  "time": "2026-03-30T06:30:00Z",
+  "region": "ap-south-1",
+  "resources": [],
+  "detail": {
+    "schemaVersion": "2.0",
+    "accountId": "123456789012",
+    "region": "ap-south-1",
+    "id": "synthetic-finding-001",
+    "type": "Recon:EC2/PortProbeUnprotectedPort",
+    "severity": 5,
+    "title": "[SAMPLE] Synthetic finding for the MonKey lab",
+    "description": "Fictional fixture. No real scanning or compromise occurred.",
+    "resource": {
+      "resourceType": "Instance",
+      "instanceDetails": {
+        "instanceId": "i-0123456789abcdef0"
+      }
+    },
+    "service": {
+      "serviceName": "guardduty",
+      "detectorId": "synthetic-detector",
+      "additionalInfo": {
+        "sample": true
+      },
+      "count": 1
+    },
+    "updatedAt": "2026-03-30T06:30:00Z"
+  }
+}
