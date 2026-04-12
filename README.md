@@ -108,7 +108,7 @@ metadata; restrict access to the archive, queue, logs, and subscription inbox.
 
 ## Repository history
 
-This project was assembled retrospectively. The 21 commit author and committer
+This project was assembled retrospectively. The lesson commit author and committer
 dates follow the requested 23 March–12 April 2026 lesson calendar, at noon IST.
 Those dates describe the chosen learning sequence, not evidence of work or AWS
 execution on those days. The GitHub push occurred when the repository was uploaded.
