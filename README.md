@@ -17,16 +17,6 @@ flowchart LR
     C --> S
 ```
 
-## Start here
-
-1. Follow [Day 1](docs/day-01.md) through [Day 10](docs/day-10.md) for the beginner path.
-2. Continue with [Day 11](docs/day-11.md) through [Day 21](docs/day-21.md) for the intermediate path.
-3. Complete [cleanup](docs/day-20.md) when finished. AWS resources can incur charges.
-
-Use Python 3.13+, AWS CLI v2, an AWS sandbox account, and one AWS Region.
-No EC2 instance, NAT gateway, real attack, or paid third-party tool is needed.
-Examples use `ap-south-1`; check service availability and pricing for your Region.
-Commands work in PowerShell and bash unless a section explicitly says otherwise.
 
 ## Quick start (final repository)
 
@@ -80,31 +70,6 @@ Events can be delivered more than once. S3 keys are deterministic per event ID,
 but duplicate email delivery is possible. Failed events can contain sensitive
 metadata; restrict access to the archive, queue, logs, and subscription inbox.
 
-## 21-day roadmap
-
-| Day | Lesson date | Section |
-| --- | --- | --- |
-| 01 | 23 Mar 2026 | [Project scope and architecture](docs/day-01.md) |
-| 02 | 24 Mar 2026 | [Account and workstation setup](docs/day-02.md) |
-| 03 | 25 Mar 2026 | [Budget and cost controls](docs/day-03.md) |
-| 04 | 26 Mar 2026 | [IAM and permission boundaries](docs/day-04.md) |
-| 05 | 27 Mar 2026 | [GuardDuty detector inventory](docs/day-05.md) |
-| 06 | 28 Mar 2026 | [Deploy the beginner alert pipeline](docs/day-06.md) |
-| 07 | 29 Mar 2026 | [Confirm email delivery](docs/day-07.md) |
-| 08 | 30 Mar 2026 | [Generate sample findings](docs/day-08.md) |
-| 09 | 31 Mar 2026 | [Filter findings by severity](docs/day-09.md) |
-| 10 | 01 Apr 2026 | [Record the first investigation](docs/day-10.md) |
-| 11 | 02 Apr 2026 | [Format findings with Python](docs/day-11.md) |
-| 12 | 03 Apr 2026 | [Deploy the intermediate pipeline](docs/day-12.md) |
-| 13 | 04 Apr 2026 | [Archive findings in private S3](docs/day-13.md) |
-| 14 | 05 Apr 2026 | [Run local behavioral tests](docs/day-14.md) |
-| 15 | 06 Apr 2026 | [Automate checks with GitHub Actions](docs/day-15.md) |
-| 16 | 07 Apr 2026 | [Investigate with CloudTrail](docs/day-16.md) |
-| 17 | 08 Apr 2026 | [Handle failures and retries](docs/day-17.md) |
-| 18 | 09 Apr 2026 | [Troubleshoot the full pipeline](docs/day-18.md) |
-| 19 | 10 Apr 2026 | [Review security and limitations](docs/day-19.md) |
-| 20 | 11 Apr 2026 | [Clean up AWS resources](docs/day-20.md) |
-| 21 | 12 Apr 2026 | [Publish the portfolio walkthrough](docs/day-21.md) |
 
 ## Repository history
 
