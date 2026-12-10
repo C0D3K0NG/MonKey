@@ -56,7 +56,7 @@ Deployments require IAM resource creation permissions and explicitly acknowledge
 - CloudFormation templates for two stages; the upgrade keeps the topic and rule.
 - A Python Lambda that validates findings, archives JSON, and formats email alerts.
 - Synthetic events, local replay, unit tests, infrastructure checks, and CI.
-- 21 practical lessons, an incident worksheet, troubleshooting, and cleanup.
+
 
 ## Validation status and limits
 
@@ -71,12 +71,6 @@ but duplicate email delivery is possible. Failed events can contain sensitive
 metadata; restrict access to the archive, queue, logs, and subscription inbox.
 
 
-## Repository history
-
-This project was assembled retrospectively. The lesson commit author and committer
-dates follow the requested 23 March–12 April 2026 lesson calendar, at noon IST.
-Those dates describe the chosen learning sequence, not evidence of work or AWS
-execution on those days. The GitHub push occurred when the repository was uploaded.
 
 ## AWS references
 
